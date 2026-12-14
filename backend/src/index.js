@@ -31,6 +31,12 @@ app.use(cors({
 }))
 
 app.use(express.json({limit:"50mb"}));
+
+app.use("/api", (_req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    next();
+});
+
 // Routes
 
 app.use("/api/auth",authRoutes)

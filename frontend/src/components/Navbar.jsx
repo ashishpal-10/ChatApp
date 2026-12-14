@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useAuthStore } from "../store/useAuthStore";
 import { LogOut, MessageSquare, User } from "lucide-react";
+import InstallAppButton from "./InstallAppButton";
 
 const Navbar = () => {
   const { logout, authUser } = useAuthStore();
@@ -30,6 +31,8 @@ const Navbar = () => {
 
         {/* Navigation */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <InstallAppButton />
+
           {authUser && (
             <>
               <Link
