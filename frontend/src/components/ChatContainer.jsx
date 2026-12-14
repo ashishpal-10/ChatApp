@@ -19,8 +19,6 @@ const ChatContainer = () => {
   const { authUser } = useAuthStore();
   const messageEndRef = useRef(null);
 
-
-  
   useEffect(() => {
     getMessages(selectedUser._id);
 
@@ -28,8 +26,6 @@ const ChatContainer = () => {
 
     return () => unsubscribeFromMessages();
   }, [selectedUser._id, getMessages, subscribeToMessages, unsubscribeFromMessages]);
-
-
 
   useEffect(() => {
     if (messageEndRef.current && messages) {
@@ -39,7 +35,7 @@ const ChatContainer = () => {
 
   if (isMessagesLoading) {
     return (
-      <div className="flex-1 flex flex-col overflow-auto">
+      <div className="flex h-full min-w-0 flex-1 flex-col overflow-hidden bg-slate-950/10">
         <ChatHeader />
         <MessageSkeleton />
         <MessageInput />
@@ -48,18 +44,17 @@ const ChatContainer = () => {
   }
 
   return (
-    <div className="flex-1 flex flex-col overflow-auto">
+    <div className="flex h-full min-w-0 flex-1 flex-col overflow-hidden bg-slate-950/10">
       <ChatHeader />
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 space-y-4 overflow-y-auto overflow-x-hidden p-3 sm:p-4">
         {messages.map((message) => (
           <div
             key={message._id}
             className={`chat ${message.senderId === authUser._id ? "chat-end" : "chat-start"}`}
-            ref={messageEndRef}
           >
-            <div className=" chat-image avatar">
-              <div className="size-10 rounded-full border">
+            <div className="chat-image avatar">
+              <div className="size-9 rounded-full border border-white/10 sm:size-10">
                 <img
                   src={
                     message.senderId === authUser._id
@@ -67,26 +62,28 @@ const ChatContainer = () => {
                       : selectedUser.profilePic || "https://i.pravatar.cc/300"
                   }
                   alt="profile pic"
+                  className="object-cover"
                 />
               </div>
             </div>
             <div className="chat-header mb-1">
-              <time className="text-xs opacity-50 ml-1">
+              <time className="ml-1 text-[11px] opacity-60 sm:text-xs">
                 {formatMessageTime(message.createdAt)}
               </time>
             </div>
-            <div className="chat-bubble flex flex-col">
+            <div className="chat-bubble flex max-w-[85%] flex-col break-words whitespace-pre-wrap sm:max-w-[70%]">
               {message.image && (
                 <img
                   src={message.image}
                   alt="Attachment"
-                  className="sm:max-w-[200px] rounded-md mb-2"
+                  className="mb-2 h-auto max-h-72 w-full max-w-[240px] rounded-md object-cover sm:max-w-[280px]"
                 />
               )}
-              {message.text && <p>{message.text}</p>}
+              {message.text && <p className="break-words">{message.text}</p>}
             </div>
           </div>
         ))}
+        <div ref={messageEndRef} />
       </div>
 
       <MessageInput />

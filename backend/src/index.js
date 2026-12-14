@@ -16,9 +16,11 @@ const PORT = process.env.PORT || 5000
 
 const allowedOrigins = [
     "http://localhost:5173",
+    "http://localhost:4173",
+    "https://chatapp-xc4o.onrender.com",
     ...(process.env.CORS_ORIGIN
         ? process.env.CORS_ORIGIN.split(",").map(origin => origin.trim())
-        : ["https://chatapp-xc4o.onrender.com"]),
+        : []),
 ];
 
 app.use(cookieparser())

@@ -12,9 +12,11 @@ dotenv.config();
 
 const allowedOrigins = [
     "http://localhost:5173",
+    "http://localhost:4173",
+    "https://chatapp-xc4o.onrender.com",
     ...(process.env.CORS_ORIGIN
         ? process.env.CORS_ORIGIN.split(",").map(origin => origin.trim())
-        : ["https://chatapp-xc4o.onrender.com"]),
+        : []),
 ];
 
 const io = new Server(server,{

@@ -3,43 +3,45 @@ import { useChatStore } from "../store/useChatStore";
 
 const ChatHeader = () => {
   const { selectedUser, setSelectedUser } = useChatStore();
-  
 
   return (
-    <div className="p-2.5 border-b border-base-300">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+    <div className="border-b border-white/10 bg-slate-950/30 p-3 sm:p-4">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           {/* Back button - mobile only */}
           <button
             onClick={() => setSelectedUser(null)}
-            className="md:hidden p-1.5 rounded-lg hover:bg-slate-800/60 transition-colors"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-gray-200 transition-colors hover:bg-slate-800/60 md:hidden"
             aria-label="Back to contacts"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="h-5 w-5" />
           </button>
 
           {/* Avatar */}
-          <div className="avatar">
+          <div className="avatar shrink-0">
             <div className="size-10 rounded-full relative">
-              <img src={selectedUser.profilePic || "https://i.pravatar.cc/300"} alt={selectedUser.fullName} />
+              <img
+                src={selectedUser.profilePic || "https://i.pravatar.cc/300"}
+                alt={selectedUser.fullName}
+                className="object-cover"
+              />
             </div>
           </div>
 
           {/* User info */}
-          <div>
-            <h3 className="font-medium">{selectedUser.fullName}</h3>
-            {/* <p className="text-sm text-base-content/70">
-              {users.includes(selectedUser._id) ? "Online" : "Offline"}
-            </p> */}
+          <div className="min-w-0">
+            <h3 className="truncate font-medium text-white">{selectedUser.fullName}</h3>
+            <p className="text-xs text-gray-400 sm:text-sm">Active chat</p>
           </div>
         </div>
 
         {/* Close button */}
         <button
           onClick={() => setSelectedUser(null)}
-          className="hidden md:flex p-1.5 rounded-lg hover:bg-slate-800/60 transition-colors"
+          className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg text-gray-300 transition-colors hover:bg-slate-800/60 hover:text-white md:inline-flex"
+          aria-label="Close chat"
         >
-          <X />
+          <X className="h-5 w-5" />
         </button>
       </div>
     </div>

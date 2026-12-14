@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ChatApp">
+  <rect width="512" height="512" rx="96" fill="#0f172a" />
+  <path d="M152 154H360a52 52 0 0 1 52 52v78a52 52 0 0 1-52 52H236l-70 54v-54h-14a52 52 0 0 1-52-52v-78a52 52 0 0 1 52-52Z" fill="#6366f1" />
+  <circle cx="196" cy="245" r="16" fill="#ffffff" />
+  <circle cx="256" cy="245" r="16" fill="#ffffff" />
+  <circle cx="316" cy="245" r="16" fill="#ffffff" />
+</svg>

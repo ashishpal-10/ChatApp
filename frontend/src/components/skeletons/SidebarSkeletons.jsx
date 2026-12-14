@@ -5,30 +5,27 @@ const SidebarSkeletons = () => {
   const skeletonContacts = Array(8).fill(null);
 
   return (
-    <aside
-      className="h-full w-full border-r border-base-300 
-    flex flex-col transition-all duration-200"
-    >
+    <aside className="flex h-full w-full min-w-0 flex-col border-r border-white/10 bg-slate-950/40">
       {/* Header */}
-      <div className="border-b border-base-300 w-full p-5">
+      <div className="w-full border-b border-white/10 p-4 sm:p-5">
         <div className="flex items-center gap-2">
-          <Users className="w-6 h-6" />
-          <span className="font-medium">Contacts</span>
+          <Users className="h-6 w-6 text-violet-400" />
+          <span className="font-medium text-white">Contacts</span>
         </div>
       </div>
 
       {/* Skeleton Contacts */}
-      <div className="overflow-y-auto w-full py-3">
+      <div className="w-full overflow-y-auto py-3">
         {skeletonContacts.map((_, idx) => (
-          <div key={idx} className="w-full p-3 flex items-center gap-3">
+          <div key={idx} className="flex w-full items-center gap-3 p-3">
             {/* Avatar skeleton */}
             <div className="relative">
               <div className="skeleton size-12 rounded-full" />
             </div>
 
             {/* User info skeleton */}
-            <div className="text-left min-w-0 flex-1">
-              <div className="skeleton h-4 w-32 mb-2" />
+            <div className="min-w-0 flex-1 text-left">
+              <div className="skeleton mb-2 h-4 w-32 max-w-full" />
               <div className="skeleton h-3 w-16" />
             </div>
           </div>

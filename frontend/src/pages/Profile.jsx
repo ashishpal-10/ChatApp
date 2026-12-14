@@ -22,9 +22,9 @@ const Profile = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black pt-24 px-4">
-      <div className="max-w-3xl mx-auto">
-        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl p-6 sm:p-8 space-y-10">
+    <div className="min-h-[100dvh] bg-gradient-to-br from-slate-950 via-slate-900 to-black px-4 pb-8 pt-24 sm:px-6">
+      <div className="mx-auto max-w-3xl">
+        <div className="space-y-8 rounded-3xl border border-white/10 bg-white/5 p-5 shadow-2xl backdrop-blur-xl sm:space-y-10 sm:p-8">
           {/* Header */}
           <div className="text-center">
             <h1 className="text-3xl font-bold text-white">
@@ -86,23 +86,23 @@ const Profile = () => {
           {/* Profile Details */}
           <div className="space-y-6">
             <div className="space-y-2">
-              <div className="text-sm text-gray-400 flex items-center gap-2">
-                <User className="w-4 h-4 text-violet-400" />
+              <div className="flex items-center gap-2 text-sm text-gray-400">
+                <User className="h-4 w-4 text-violet-400" />
                 Full Name
               </div>
 
-              <p className="px-5 py-3 bg-slate-900/70 border border-slate-700 rounded-xl text-white">
+              <p className="break-words rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-3 text-white sm:px-5">
                 {authUser?.fullName}
               </p>
             </div>
 
             <div className="space-y-2">
-              <div className="text-sm text-gray-400 flex items-center gap-2">
-                <Mail className="w-4 h-4 text-violet-400" />
+              <div className="flex items-center gap-2 text-sm text-gray-400">
+                <Mail className="h-4 w-4 text-violet-400" />
                 Email Address
               </div>
 
-              <p className="px-5 py-3 bg-slate-900/70 border border-slate-700 rounded-xl text-white">
+              <p className="break-all rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-3 text-white sm:px-5">
                 {authUser?.email}
               </p>
             </div>
@@ -115,22 +115,18 @@ const Profile = () => {
             </h2>
 
             <div className="space-y-4 text-sm">
-              <div className="flex items-center justify-between py-3 border-b border-slate-700">
-                <span className="text-gray-400">
-                  Member Since
-                </span>
+              <div className="flex flex-col gap-1 border-b border-slate-700 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <span className="text-gray-400">Member Since</span>
 
-                <span className="text-white font-medium">
+                <span className="font-medium text-white">
                   {authUser.createdAt?.split("T")[0]}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-3">
-                <span className="text-gray-400">
-                  Account Status
-                </span>
+              <div className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <span className="text-gray-400">Account Status</span>
 
-                <span className="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-semibold border border-green-500/30">
+                <span className="inline-flex w-fit rounded-full border border-green-500/30 bg-green-500/20 px-3 py-1 text-xs font-semibold text-green-400">
                   Active
                 </span>
               </div>

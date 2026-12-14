@@ -10,7 +10,8 @@ const MessageInput = () => {
   const { sendMessage } = useChatStore();
 
   const handleImageChange = (e) => {
-    const file = e.target.files[0];
+    const file = e.target.files?.[0];
+    if (!file) return;
     if (!file.type.startsWith("image/")) {
       toast.error("Please select an image file");
       return;
@@ -48,20 +49,20 @@ const MessageInput = () => {
   };
 
   return (
-    <div className="p-4 w-full">
+    <div className="w-full border-t border-white/10 bg-slate-950/20 p-3 sm:p-4">
       {imagePreview && (
         <div className="mb-3 flex items-center gap-2">
           <div className="relative">
             <img
               src={imagePreview}
               alt="Preview"
-              className="w-20 h-20 object-cover rounded-lg border border-zinc-700"
+              className="h-20 w-20 rounded-lg border border-zinc-700 object-cover"
             />
             <button
               onClick={removeImage}
-              className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-base-300
-              flex items-center justify-center"
+              className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-base-300"
               type="button"
+              aria-label="Remove image"
             >
               <X className="size-3" />
             </button>
@@ -70,10 +71,10 @@ const MessageInput = () => {
       )}
 
       <form onSubmit={handleSendMessage} className="flex items-center gap-2">
-        <div className="flex-1 flex gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
           <input
             type="text"
-            className="flex-1 h-12 px-5 rounded-2xl bg-slate-900/70 border border-slate-700 text-white placeholder:text-gray-500 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all"
+            className="h-11 min-w-0 flex-1 rounded-2xl border border-slate-700 bg-slate-900/70 px-4 text-sm text-white placeholder:text-gray-500 transition-all focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 sm:h-12 sm:px-5 sm:text-base"
             placeholder="Type a message..."
             value={text}
             onChange={(e) => setText(e.target.value)}
@@ -88,19 +89,20 @@ const MessageInput = () => {
 
           <button
             type="button"
-            className={`btn btn-circle
-                     ${imagePreview ? "text-emerald-500" : "text-zinc-400"}`}
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-700 bg-slate-900/60 transition-colors hover:bg-slate-800 sm:h-12 sm:w-12 ${imagePreview ? "text-emerald-400" : "text-zinc-400"}`}
             onClick={() => fileInputRef.current?.click()}
+            aria-label="Attach image"
           >
             <Image size={20} />
           </button>
         </div>
         <button
           type="submit"
-          className="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-lg hover:shadow-violet-900/40 hover:scale-105 active:scale-95 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-violet-900/40 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 sm:h-12 sm:w-12"
           disabled={!text.trim() && !imagePreview}
+          aria-label="Send message"
         >
-          <Send size={22} />
+          <Send size={20} />
         </button>
       </form>
     </div>
